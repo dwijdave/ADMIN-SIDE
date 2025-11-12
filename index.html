@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ElevateX Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { transition: all .3s ease; }
+    .sidebar-link { transition: all .2s; }
+    .sidebar-link:hover { background: rgba(14, 165, 233, 0.1); }
+    .sidebar-link.active { background: rgba(14, 165, 233, 0.15); border-left: 4px solid #0ea5e9; }
+    .stat-card { transition: transform .2s; }
+    .stat-card:hover { transform: translateY(-4px); }
+    .table-row:hover { background: #f8fafc; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <div class="flex justify-between items-center px-6 py-4">
+      <div class="flex items-center gap-4">
+        <button id="sidebar-toggle" class="lg:hidden text-gray-600 text-2xl">☰</button>
+        <h1 class="text-2xl font-bold text-sky-600">ElevateX Admin</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <input id="header-search" placeholder="Search..." class="hidden md:block bg-gray-100 border border-gray-300 rounded px-3 py-2 text-sm outline-none w-64">
+        <button class="relative text-gray-600 text-xl">🔔<span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span></button>
+        <div class="flex items-center gap-2">
+          <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded-full">
+          <span class="hidden md:block font-semibold">Admin User</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="bg-white w-64 min-h-screen border-r border-gray-200 fixed lg:static z-40 transform lg:transform-none -translate-x-full lg:translate-x-0 transition-transform">
+      <nav class="p-4 space-y-1">
+        <button class="sidebar-link active w-full text-left px-4 py-3 rounded flex items-center gap-3" data-page="dashboard">
+          <span class="text-xl">📊</span>
+          <span class="font-medium">Dashboard</span>
+        </button>
+        <button class="sidebar-link w-full text-left px-4 py-3 rounded flex items-center gap-3" data-page="orders">
+          <span class="text-xl">📦</span>
+          <span class="font-medium">Orders</span>
+        </button>
+        <button class="sidebar-link w-full text-left px-4 py-3 rounded flex items-center gap-3" data-page="products">
+          <span class="text-xl">💻</span>
+          <span class="font-medium">Products</span>
+        </button>
+        <button class="sidebar-link w-full text-left px-4 py-3 rounded flex items-center gap-3" data-page="customers">
+          <span class="text-xl">👥</span>
+          <span class="font-medium">Customers</span>
+        </button>
+        <button class="sidebar-link w-full text-left px-4 py-3 rounded flex items-center gap-3" data-page="settings">
+          <span class="text-xl">⚙️</span>
+          <span class="font-medium">Settings</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-6 lg:ml-0">
+
+      <!-- DASHBOARD PAGE -->
+      <section id="dashboard" class="page-content">
+        <h2 class="text-3xl font-bold mb-6">Dashboard Overview</h2>
+        
+        <!-- STATS CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div class="stat-card bg-white rounded-lg shadow p-6">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Total Revenue</p>
+                <p class="text-3xl font-bold text-gray-900">$45,231</p>
+                <p class="text-green-600 text-sm mt-2">↑ 12.5% from last month</p>
+              </div>
+              <span class="text-3xl">💰</span>
+            </div>
+          </div>
+          <div class="stat-card bg-white rounded-lg shadow p-6">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Total Orders</p>
+                <p class="text-3xl font-bold text-gray-900">342</p>
+                <p class="text-green-600 text-sm mt-2">↑ 8.2% from last month</p>
+              </div>
+              <span class="text-3xl">📦</span>
+            </div>
+          </div>
+          <div class="stat-card bg-white rounded-lg shadow p-6">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Total Products</p>
+                <p class="text-3xl font-bold text-gray-900">156</p>
+                <p class="text-gray-500 text-sm mt-2">6 categories</p>
+              </div>
+              <span class="text-3xl">💻</span>
+            </div>
+          </div>
+          <div class="stat-card bg-white rounded-lg shadow p-6">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Total Customers</p>
+                <p class="text-3xl font-bold text-gray-900">1,247</p>
+                <p class="text-green-600 text-sm mt-2">↑ 15.3% from last month</p>
+              </div>
+              <span class="text-3xl">👥</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-bold mb-4">Recent Orders</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center pb-3 border-b">
+                <div>
+                  <p class="font-semibold">#ORD-1234</p>
+                  <p class="text-sm text-gray-500">John Doe - $2,299</p>
+                </div>
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded text-sm">Completed</span>
+              </div>
+              <div class="flex justify-between items-center pb-3 border-b">
+                <div>
+                  <p class="font-semibold">#ORD-1235</p>
+                  <p class="text-sm text-gray-500">Jane Smith - $1,899</p>
+                </div>
+                <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded text-sm">Processing</span>
+              </div>
+              <div class="flex justify-between items-center pb-3 border-b">
+                <div>
+                  <p class="font-semibold">#ORD-1236</p>
+                  <p class="text-sm text-gray-500">Mike Johnson - $2,499</p>
+                </div>
+                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded text-sm">Pending</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-xl font-bold mb-4">Top Products</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center pb-3 border-b">
+                <div>
+                  <p class="font-semibold">MacBook Pro (M3)</p>
+                  <p class="text-sm text-gray-500">89 sold</p>
+                </div>
+                <p class="font-bold text-sky-600">$2,499</p>
+              </div>
+              <div class="flex justify-between items-center pb-3 border-b">
+                <div>
+                  <p class="font-semibold">ASUS ROG Zephyrus</p>
+                  <p class="text-sm text-gray-500">76 sold</p>
+                </div>
+                <p class="font-bold text-sky-600">$2,299</p>
+              </div>
+              <div class="flex justify-between items-center pb-3 border-b">
+                <div>
+                  <p class="font-semibold">Dell XPS 15</p>
+                  <p class="text-sm text-gray-500">64 sold</p>
+                </div>
+                <p class="font-bold text-sky-600">$1,899</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDERS PAGE -->
+      <section id="orders" class="page-content hidden">
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+          <h2 class="text-3xl font-bold">Order Management</h2>
+          <div class="flex gap-3">
+            <select id="order-status-filter" class="border border-gray-300 rounded px-3 py-2">
+              <option value="all">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="processing">Processing</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <input id="order-search" placeholder="Search orders..." class="border border-gray-300 rounded px-3 py-2">
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-gray-50 border-b">
+              <tr>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Order ID</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Customer</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Product</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Date</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Amount</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Status</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <!-- Orders populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PRODUCTS PAGE -->
+      <section id="products" class="page-content hidden">
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+          <h2 class="text-3xl font-bold">Product Management</h2>
+          <button id="add-product-btn" class="bg-sky-600 text-white px-4 py-2 rounded hover:bg-sky-700">+ Add Product</button>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mb-6">
+          <select id="product-category-filter" class="border border-gray-300 rounded px-3 py-2">
+            <option value="all">All Categories</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Business">Business</option>
+            <option value="Student">Student</option>
+            <option value="MacBook">MacBook</option>
+            <option value="Ultrabook">Ultrabook</option>
+          </select>
+          <input id="product-search" placeholder="Search products..." class="border border-gray-300 rounded px-3 py-2">
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-gray-50 border-b">
+              <tr>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Image</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Product Name</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Category</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Price</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Stock</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Status</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body">
+              <!-- Products populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS PAGE -->
+      <section id="customers" class="page-content hidden">
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+          <h2 class="text-3xl font-bold">Customer Management</h2>
+          <input id="customer-search" placeholder="Search customers..." class="border border-gray-300 rounded px-3 py-2">
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-gray-50 border-b">
+              <tr>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Customer ID</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Name</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Email</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Phone</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Total Orders</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Total Spent</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customers-table-body">
+              <!-- Customers populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PRODUCT EDIT MODAL -->
+      <div id="edit-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+          <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+            <h3 class="text-2xl font-bold" id="modal-title">Edit Product</h3>
+            <button id="close-modal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+          </div>
+          <form id="product-form" class="p-6 space-y-4">
+            <div>
+              <label class="block font-semibold mb-2">Product Name</label>
+              <input id="edit-name" type="text" class="w-full border border-gray-300 rounded px-3 py-2" required>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold mb-2">Category</label>
+                <select id="edit-category" class="w-full border border-gray-300 rounded px-3 py-2">
+                  <option>Gaming</option>
+                  <option>Business</option>
+                  <option>Student</option>
+                  <option>MacBook</option>
+                  <option>Ultrabook</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold mb-2">Price ($)</label>
+                <input id="edit-price" type="number" class="w-full border border-gray-300 rounded px-3 py-2" required>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold mb-2">Stock</label>
+                <input id="edit-stock" type="number" class="w-full border border-gray-300 rounded px-3 py-2" required>
+              </div>
+              <div>
+                <label class="block font-semibold mb-2">Status</label>
+                <select id="edit-status" class="w-full border border-gray-300 rounded px-3 py-2">
+                  <option>Active</option>
+                  <option>Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold mb-2">Description</label>
+              <textarea id="edit-description" rows="4" class="w-full border border-gray-300 rounded px-3 py-2"></textarea>
+            </div>
+            <div class="flex gap-3 pt-4">
+              <button type="submit" class="bg-sky-600 text-white px-6 py-2 rounded hover:bg-sky-700">Save Changes</button>
+              <button type="button" id="cancel-edit" class="border border-gray-300 px-6 py-2 rounded hover:bg-gray-100">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // Sample Data
+    const orders = [
+      {id:'ORD-1234',customer:'John Doe',product:'ASUS ROG Zephyrus',date:'2025-11-10',amount:2299,status:'completed'},
+      {id:'ORD-1235',customer:'Jane Smith',product:'Dell XPS 15',date:'2025-11-11',amount:1899,status:'processing'},
+      {id:'ORD-1236',customer:'Mike Johnson',product:'MacBook Pro (M3)',date:'2025-11-12',amount:2499,status:'pending'},
+      {id:'ORD-1237',customer:'Sarah Williams',product:'HP Spectre x360',date:'2025-11-09',amount:1799,status:'completed'},
+      {id:'ORD-1238',customer:'Tom Brown',product:'Acer Swift 5',date:'2025-11-08',amount:699,status:'cancelled'}
+    ];
+
+    const products = [
+      {name:'ASUS ROG Zephyrus',category:'Gaming',price:2299,stock:45,status:'Active'},
+      {name:'Dell XPS 15',category:'Business',price:1899,stock:32,status:'Active'},
+      {name:'MacBook Pro (M3)',category:'MacBook',price:2499,stock:28,status:'Active'},
+      {name:'HP Spectre x360',category:'Ultrabook',price:1799,stock:19,status:'Active'},
+      {name:'Acer Swift 5',category:'Student',price:699,stock:67,status:'Active'},
+      {name:'MSI Titan',category:'Gaming',price:2699,stock:15,status:'Active'}
+    ];
+
+    const customers = [
+      {id:'CUST-001',name:'John Doe',email:'john@example.com',phone:'+1-555-0101',orders:12,spent:15234},
+      {id:'CUST-002',name:'Jane Smith',email:'jane@example.com',phone:'+1-555-0102',orders:8,spent:9876},
+      {id:'CUST-003',name:'Mike Johnson',email:'mike@example.com',phone:'+1-555-0103',orders:15,spent:18923},
+      {id:'CUST-004',name:'Sarah Williams',email:'sarah@example.com',phone:'+1-555-0104',orders:6,spent:7432},
+      {id:'CUST-005',name:'Tom Brown',email:'tom@example.com',phone:'+1-555-0105',orders:10,spent:11567}
+    ];
+
+    // Navigation
+    function showPage(pageId) {
+      document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+      document.getElementById(pageId).classList.remove('hidden');
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+      document.querySelector(`[data-page="${pageId}"]`)?.classList.add('active');
+      
+      if(pageId === 'orders') renderOrders();
+      if(pageId === 'products') renderProducts();
+      if(pageId === 'customers') renderCustomers();
+    }
+
+    // Render Orders
+    function renderOrders() {
+      const tbody = document.getElementById('orders-table-body');
+      const filter = document.getElementById('order-status-filter').value;
+      const search = document.getElementById('order-search').value.toLowerCase();
+      
+      const filtered = orders.filter(o => 
+        (filter === 'all' || o.status === filter) &&
+        (o.id.toLowerCase().includes(search) || o.customer.toLowerCase().includes(search))
+      );
+
+      tbody.innerHTML = filtered.map(o => `
+        <tr class="table-row border-b">
+          <td class="px-6 py-4 font-semibold">${o.id}</td>
+          <td class="px-6 py-4">${o.customer}</td>
+          <td class="px-6 py-4">${o.product}</td>
+          <td class="px-6 py-4 text-gray-600">${o.date}</td>
+          <td class="px-6 py-4 font-semibold">$${o.amount}</td>
+          <td class="px-6 py-4">
+            <span class="px-3 py-1 rounded text-sm ${
+              o.status==='completed'?'bg-green-100 text-green-700':
+              o.status==='processing'?'bg-yellow-100 text-yellow-700':
+              o.status==='pending'?'bg-blue-100 text-blue-700':
+              'bg-red-100 text-red-700'
+            }">${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span>
+          </td>
+          <td class="px-6 py-4">
+            <button class="text-sky-600 hover:text-sky-800 mr-3">View</button>
+            <button class="text-gray-600 hover:text-gray-800">Edit</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Render Products
+    function renderProducts() {
+      const tbody = document.getElementById('products-table-body');
+      const catFilter = document.getElementById('product-category-filter').value;
+      const search = document.getElementById('product-search').value.toLowerCase();
+      
+      const filtered = products.filter(p => 
+        (catFilter === 'all' || p.category === catFilter) &&
+        p.name.toLowerCase().includes(search)
+      );
+
+      tbody.innerHTML = filtered.map((p, idx) => `
+        <tr class="table-row border-b">
+          <td class="px-6 py-4">
+            <img src="https://via.placeholder.com/60" class="w-12 h-12 rounded object-cover">
+          </td>
+          <td class="px-6 py-4 font-semibold">${p.name}</td>
+          <td class="px-6 py-4">${p.category}</td>
+          <td class="px-6 py-4 font-semibold text-sky-600">$${p.price}</td>
+          <td class="px-6 py-4">${p.stock}</td>
+          <td class="px-6 py-4">
+            <span class="px-3 py-1 rounded text-sm ${p.status==='Active'?'bg-green-100 text-green-700':'bg-gray-100 text-gray-700'}">${p.status}</span>
+          </td>
+          <td class="px-6 py-4">
+            <button onclick="openEditModal(${idx})" class="text-sky-600 hover:text-sky-800 mr-3">Edit</button>
+            <button class="text-red-600 hover:text-red-800">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Render Customers
+    function renderCustomers() {
+      const tbody = document.getElementById('customers-table-body');
+      const search = document.getElementById('customer-search').value.toLowerCase();
+      
+      const filtered = customers.filter(c => 
+        c.name.toLowerCase().includes(search) || c.email.toLowerCase().includes(search)
+      );
+
+      tbody.innerHTML = filtered.map(c => `
+        <tr class="table-row border-b">
+          <td class="px-6 py-4 font-semibold">${c.id}</td>
+          <td class="px-6 py-4">${c.name}</td>
+          <td class="px-6 py-4 text-gray-600">${c.email}</td>
+          <td class="px-6 py-4 text-gray-600">${c.phone}</td>
+          <td class="px-6 py-4">${c.orders}</td>
+          <td class="px-6 py-4 font-semibold text-sky-600">$${c.spent.toLocaleString()}</td>
+          <td class="px-6 py-4">
+            <button class="text-sky-600 hover:text-sky-800 mr-3">View</button>
+            <button class="text-gray-600 hover:text-gray-800">Edit</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Edit Modal
+    function openEditModal(idx) {
+      const p = products[idx];
+      document.getElementById('edit-name').value = p.name;
+      document.getElementById('edit-category').value = p.category;
+      document.getElementById('edit-price').value = p.price;
+      document.getElementById('edit-stock').value = p.stock;
+      document.getElementById('edit-status').value = p.status;
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.sidebar-link').forEach(btn => 
+      btn.onclick = () => showPage(btn.dataset.page)
+    );
+
+    document.getElementById('sidebar-toggle').onclick = () => 
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+
+    document.getElementById('close-modal').onclick = closeEditModal;
+    document.getElementById('cancel-edit').onclick = closeEditModal;
+
+    document.getElementById('product-form').onsubmit = e => {
+      e.preventDefault();
+      alert('Product updated successfully!');
+      closeEditModal();
+      renderProducts();
+    };
+
+    document.getElementById('add-product-btn').onclick = () => {
+      document.getElementById('modal-title').textContent = 'Add New Product';
+      document.getElementById('product-form').reset();
+      document.getElementById('edit-modal').classList.remove('hidden');
+    };
+
+    ['order-status-filter', 'order-search'].forEach(id => 
+      document.getElementById(id)?.addEventListener('input', renderOrders)
+    );
+
+    ['product-category-filter', 'product-search'].forEach(id => 
+      document.getElementById(id)?.addEventListener('input', renderProducts)
+    );
+
+    document.getElementById('customer-search')?.addEventListener('input', renderCustomers);
+
+    // Initialize
+    showPage('dashboard');
+  </script>
+</body>
+</html>
